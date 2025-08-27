@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Aliyah Amirol! 🎉</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --pink: #ff9ec3;
+            --light-pink: #ffd1dc;
+            --purple: #d6b4ff;
+            --light-purple: #e9d7ff;
+            --blue: #a2d2ff;
+            --light-blue: #c7e2ff;
+            --yellow: #ffde8d;
+            --light-yellow: #ffedc2;
+            --text-dark: #5a3d5c;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffd1dc 0%, #c7e2ff 50%, #e9d7ff 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-dark);
+        }
+
+        .scrapbook-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .scrapbook {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .scrapbook-cover {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--pink) 0%, var(--purple) 100%);
+            color: white;
+            padding: 40px;
+            position: relative;
+        }
+
+        .birthday-girl {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .birthday-title {
+            font-size: 5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ffffff, #ffedc2, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .birthday-age {
+            font-size: 8rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            margin: 20px 0;
+        }
+
+        .birthday-message {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .open-book {
+            margin-top: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        .scrapbook-pages {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        .page {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            min-height: 400px;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            color: var(--purple);
+            margin-bottom: 20px;
+            text-align: center;
+            border-bottom: 3px dotted var(--pink);
+            padding-bottom: 10px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .memory-item {
+            background: var(--light-pink);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .memory-item:hover {
+            transform: scale(1.05);
+        }
+
+        .memory-item img {
+            width: 100%;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .wish-item {
+            background: var(--light-blue);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--blue);
+        }
+
+        .photo-collage {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .photo-item {
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .confetti {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background: var(--pink);
+            border-radius: 50%;
+            animation: fall linear forwards;
+        }
+        .music-player {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+
+        .music-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--purple);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.3s;
+        }
+        .music-btn:hover {
+            transform: scale(1.1);
+        }
+        .music-info {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .flip-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--purple);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transform: rotate(-2deg);
+            margin: 10px;
+        }
+
+        .polaroid img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .polaroid-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scrapbook-pages {
+                grid-template-columns: 1fr;
+            }
+            
+            .birthday-title {
+                font-size: 3rem;
+            }
+            
+            .birthday-age {
+                font-size: 5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+ <audio id="bg-music" autoplay loop muted>
+    <source src="ABBA - Dancing Queen (Lyrics).mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<!-- Music Player -->
+<div class="music-player">
+    <button class="music-btn" id="playBtn">
+        <i class="fas fa-play"></i>
+    </button>
+    <div class="music-info">
+        Playing: Birthday Song 🎵
+    </div>
+</div>
+    <div class="scrapbook-container">
+        <div class="scrapbook">
+            <!-- Cover Page -->
+            <div class="scrapbook-cover">
+                <div class="birthday-girl">Happy Birthday To</div>
+                <h1 class="birthday-title">Aliyah Amirol</h1>
+                <div class="birthday-age">18</div>
+                <p class="birthday-message">Wishing you a day filled with love, laughter, and beautiful memories! May your special day be as wonderful as you are!</p>
+                <div class="open-book">
+                    <i class="fas fa-book-open fa-3x" style="color: white;"></i>
+                    <p>Scroll down to see your scrapbook</p>
+                </div>
+            </div>
+
+            <!-- Scrapbook Pages -->
+            <div class="scrapbook-pages">
+                <!-- Page 1: Birthday Wishes -->
+                <div class="page">
+                    <h2 class="page-title">Birthday Wishes 🎂</h2>
+                    <div class="wish-item">
+                        <h3>From Your Best Friend</h3>
+                        <p>Happy birthday to the most amazing friend! May your day be filled with joy and beautiful moments!</p>
+                    </div>
+                    <div class="wish-item">
+                        <h3>Sweet Wishes</h3>
+                        <p>May your 18th birthday be the start of a year filled with good luck, good health, and much happiness!</p>
+                    </div>
+                    <div class="wish-item">
+                        <h3>Fun Times Ahead</h3>
+                        <p>Cheers to 18 years of amazingness! Here's to many more adventures together!</p>
+                    </div>
+                </div>
+
+                <!-- Page 2: Photo Memories -->
+                <div class="page">
+                    <h2 class="page-title">Photo Memories 📸</h2>
+                    <div class="photo-collage">
+                        <div class="polaroid">
+                            <img src="507004c7-d53f-47bc-9789-06133b8f191a.jpg" alt="Grade">
+                            <div class="polaroid-caption">Grade</div>
+                        </div>
+                        <div class="polaroid">
+                            <img src="c9b8630d-3a87-4694-b71b-438e363d18be.jpg" alt="TEN">
+                            <div class="polaroid-caption">TEN</div>
+                        </div>
+                        <div class="polaroid">
+                            <img src="e587e649-2d84-4db9-b114-6c512d42331e.jpg" alt="Memories">
+                            <div class="polaroid-caption">Memories</div>
+                        </div>
+                        <div class="polaroid">
+                            <img src="233a26cc1904e39d7ef4104a8bac3ab0.jpg" alt="Memories">
+                            <div class="polaroid-caption">with Sunoo</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Page 3: Birthday Message -->
+                <div class="page">
+                    <h2 class="page-title">Special Message 💝</h2>
+                    <div style="background: var(--light-yellow); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                        <h3 style="color: var(--text-dark); margin-bottom: 15px;">To My Dearest Aliyah,</h3>
+                        <p style="line-height: 1.8; margin-bottom: 15px;">
+                            On your special day, I want you to know how incredibly amazing you are! Your kindness, 
+                            laughter, and beautiful spirit light up every room you enter.
+                        </p>
+                        <p style="line-height: 1.8; margin-bottom: 15px;">
+                            May your 18th birthday bring you all the happiness you deserve and may this year be 
+                            filled with incredible adventures, growth, and beautiful moments.
+                        </p>
+                        <p style="line-height: 1.8; font-style: italic;">
+                            With all my love,<br>
+                            Your Best Friend
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="flip-btn">Back to Top ↑</a>
+
+    <script>
+const audio = document.getElementById("bg-music");
+    const playBtn = document.getElementById("playBtn");
+    const playIcon = playBtn.querySelector("i");
+
+    // first click anywhere → unmute
+    window.addEventListener("click", function () {
+        audio.muted = false;
+    }, { once: true });
+
+    playBtn.addEventListener("click", function () {
+        if (audio.paused) {
+            audio.play();
+            playIcon.classList.remove("fa-play");
+            playIcon.classList.add("fa-pause");
+        } else {
+            audio.pause();
+            playIcon.classList.remove("fa-pause");
+            playIcon.classList.add("fa-play");
+        }
+    });
+
+        
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#ff9ec3', '#d6b4ff', '#a2d2ff', '#ffde8d', '#ffd1dc'];
+            const container = document.querySelector('.scrapbook-cover');
+            
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 15 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Create initial confetti
+        createConfetti();
+        
+        // Add more confetti every 3 seconds
+        setInterval(createConfetti, 3000);
+
+        // Add scroll effect to flip button
+        document.querySelector('.flip-btn').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Add interactive messages when clicking on memories
+        document.querySelectorAll('.memory-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const messages = [
+                    "What a wonderful memory!",
+                    "This was such a fun day!",
+                    "Remember this? So much laughter!",
+                    "One of our best times together!",
+                    "This memory makes me smile!",
+                    "Good times with good people!",
+                    "We should do this again soon!",
+                    "This was absolutely amazing!"
+                ];
+                alert(messages[Math.floor(Math.random() * messages.length)]);
+            });
+        });
+    </script>
+</body>
+</html>
